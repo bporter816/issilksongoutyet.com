@@ -1,10 +1,12 @@
 ---
+sos_release: 2026-12-11T14:00:00Z
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <!-- Build time: {{ site.time }} -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Is Silksong Out Yet?</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,12 +41,34 @@
 
       h1 {
         font-weight: normal;
-        font-size: 25vmin;
+        font-size: 18vmin;
       }
 
       h2 {
         font-weight: normal;
         font-size: 10vmin;
+      }
+
+      .dlc {
+        margin-top: 6vmin;
+        font-weight: normal;
+        font-size: max(5vmin, 1.5rem);
+        color: white;
+        text-align: center;
+      }
+
+      .dlc span {
+        white-space: nowrap;
+      }
+
+      .dlc .date {
+        color: rgb(107, 194, 204);
+      }
+
+      @media (max-width: 768px) {
+        .dlc .date {
+          display: block;
+        }
       }
     </style>
   </head>
@@ -54,6 +78,30 @@
         <h1 class="text" id="main">
           YES
         </h1>
+        {% assign now_s = site.time | date: '%s' | plus: 0 %}
+        {% assign sos_s = page.sos_release | date: '%s' | plus: 0 %}
+        <h3 class="dlc">
+          <span>Sea of Sorrow:</span>
+          {% if now_s >= sos_s %}
+          <span class="date">YES</span>
+          {% else %}
+          <span class="date" id="sos-status">{{ page.sos_release | date: '%B %-d, %Y' }}</span>
+          <script>
+            (function () {
+              const release = new Date("{{ page.sos_release | date_to_xmlschema }}");
+              function check() {
+                if (new Date() >= release) {
+                  const el = document.getElementById("sos-status");
+                  el.textContent = "YES";
+                  clearInterval(timer);
+                }
+              }
+              const timer = setInterval(check, 1000);
+              check();
+            })();
+          </script>
+          {% endif %}
+        </h3>
       </div>
     </div>
   </body>
