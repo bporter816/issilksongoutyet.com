@@ -1,11 +1,6 @@
----
-sos_release: 2026-12-11T14:00:00Z
----
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Build time: {{ site.time }} -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Is Silksong Out Yet?</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,8 +60,13 @@ sos_release: 2026-12-11T14:00:00Z
         color: rgb(107, 194, 204);
       }
 
+      .dlc .steelslayer {
+        color: #7a98ae;
+      }
+
       @media (max-width: 768px) {
-        .dlc .date {
+        .dlc .date,
+        .dlc .steelslayer {
           display: block;
         }
       }
@@ -78,29 +78,13 @@ sos_release: 2026-12-11T14:00:00Z
         <h1 class="text" id="main">
           YES
         </h1>
-        {% assign now_s = site.time | date: '%s' | plus: 0 %}
-        {% assign sos_s = page.sos_release | date: '%s' | plus: 0 %}
         <h3 class="dlc">
           <span>Sea of Sorrow:</span>
-          {% if now_s >= sos_s %}
           <span class="date">YES</span>
-          {% else %}
-          <span class="date" id="sos-status">{{ page.sos_release | date: '%B %-d, %Y' }}</span>
-          <script>
-            (function () {
-              const release = new Date("{{ page.sos_release | date_to_xmlschema }}");
-              function check() {
-                if (new Date() >= release) {
-                  const el = document.getElementById("sos-status");
-                  el.textContent = "YES";
-                  clearInterval(timer);
-                }
-              }
-              const timer = setInterval(check, 1000);
-              check();
-            })();
-          </script>
-          {% endif %}
+        </h3>
+        <h3 class="dlc">
+          <span>Steelslayer:</span>
+          <span class="steelslayer">2027</span>
         </h3>
       </div>
     </div>
