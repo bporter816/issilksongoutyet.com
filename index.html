@@ -8,65 +8,62 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet">
     <style>
       :root {
-        --color: lime;
+        --color-bg: black;
+        --color-text: white;
+        --color-yes: lime;
+        --color-sea-of-sorrow: #6bc2cc;
+        --color-steelslayer: #7a98ae;
       }
+
       * {
         margin: 0;
       }
 
       body {
-        background-color: black;
+        background-color: var(--color-bg);
+        color: var(--color-text);
         font-family: 'Cinzel', serif;
         line-height: 1.5;
       }
 
       .container {
-        width: 100vw;
-        height: 100svh;
         display: flex;
         justify-content: center;
         align-items: center;
-      }
-
-      .text {
+        width: 100vw;
+        height: 100svh;
         text-align: center;
-
-        color: var(--color);
       }
 
-      h1 {
+      h1,
+      h3 {
         font-weight: normal;
+      }
+
+      .main {
         font-size: 18vmin;
-      }
-
-      h2 {
-        font-weight: normal;
-        font-size: 10vmin;
+        color: var(--color-yes);
       }
 
       .dlc {
         margin-top: 6vmin;
-        font-weight: normal;
         font-size: 5vmin;
-        color: white;
-        text-align: center;
       }
 
       .dlc span {
         white-space: nowrap;
       }
 
-      .dlc .date {
-        color: rgb(107, 194, 204);
+      .dlc .sea-of-sorrow {
+        color: var(--color-sea-of-sorrow);
       }
 
       .dlc .steelslayer {
-        color: #7a98ae;
+        color: var(--color-steelslayer);
       }
 
       @media (max-width: 768px) {
-        .dlc .date,
-        .dlc .steelslayer {
+        .dlc .status {
           display: block;
         }
       }
@@ -75,16 +72,16 @@
   <body>
     <div class="container">
       <div>
-        <h1 class="text" id="main">
+        <h1 class="main" id="main">
           YES
         </h1>
         <h3 class="dlc">
           <span>Sea of Sorrow:</span>
-          <span class="date">YES</span>
+          <span class="status sea-of-sorrow">YES</span>
         </h3>
         <h3 class="dlc">
           <span>Steelslayer:</span>
-          <span class="steelslayer">2027</span>
+          <span class="status steelslayer">2027</span>
         </h3>
       </div>
     </div>
